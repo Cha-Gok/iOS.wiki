@@ -24,6 +24,26 @@
 
 ---
 
+## guard let
+
+- **옵셔널 바인딩**: `if let`보다 **`guard let` 우선**. early return으로 중첩을 줄이고 정상 경로를 한 depth로 유지한다.
+- **위치**: 실패 시 곧바로 탈출할 수 있도록, 해당 스코프 **앞부분**에서 검사·바인딩한다.
+- **else 필수**: `guard`의 `else`에는 반드시 `return`, `throw`, `break`, `continue` 등으로 실행 경로를 종료한다. 빈 `else`나 로그만 남기는 것은 지양한다.
+- **여러 값 바인딩**:
+  - **한 개**: `guard let 변수명 else { ... }` (Swift 5.7+ shorthand). `else`는 같은 줄 또는 다음 줄.
+  - **여러 개**: `guard`는 첫 줄에 두고, 다음 줄부터 `let` 바인딩을 들여쓰기로 나열한 뒤, 마지막에 `else`를 다음 줄에 둔다. `guard` 블록 사이에는 빈 줄을 둔다.
+  ```swift
+  guard let id else { return }
+
+  guard
+      let id = id,
+      let name = name,
+      let createdAt = createdAt
+  else { return }
+  ```
+
+---
+
 ## 접근 제어
 
 - 기본은 `private` / `internal`으로 제한하고, 필요한 것만 `public`
