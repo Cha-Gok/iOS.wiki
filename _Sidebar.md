@@ -8,11 +8,11 @@
 - [[멀티-모듈-환경에서의-데이터-레이어-프로토콜-설계]]
 
 ### 💡 의사결정 기록 (Architecture Decision Records)
-- [[의사 결정 기록/도메인-레이어-파라미터-설계:-URL-vs-Entity]]
-- [[의사 결정 기록/도메인-에러-설계:-유스케이스별-vs-도메인(기능)별]]
+- [[도메인-레이어-파라미터-설계:-URL-vs-Entity]]
+- [[도메인-에러-설계:-유스케이스별-vs-도메인(기능)별]]
 
 ### 📚 학습
-- [[학습/Test-Double]]
+- [[Test-Double]]
 
 ### ⚙️ Development (개발 표준)
 - [[Coding-Convention]]
