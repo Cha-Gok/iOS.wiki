@@ -16,7 +16,7 @@
 
 | 수준 | 대상 | 도구·방식 |
 |------|------|-----------|
-| **단위 테스트** | UseCase, 도메인 로직, 유틸 | XCTest, Test Double([[학습/Test-Double]]) |
+| **단위 테스트** | UseCase, 도메인 로직, 유틸 | XCTest, Test Double([[Test-Double]]) |
 | **통합 테스트** | Repository + 실제/가짜 데이터 소스 | XCTest, Mock API / Fake |
 | **UI 테스트** | 중요 플로우만 선택적 | XCUITest |
 
@@ -39,5 +39,5 @@
 
 ## 참고
 
-- [[학습/Test-Double]] — Dummy, Stub, Spy, Mock, Fake
+- [[Test-Double]] — Dummy, Stub, Spy, Mock, Fake
 - [[그라운드-룰]] — `test/` 브랜치 prefix
