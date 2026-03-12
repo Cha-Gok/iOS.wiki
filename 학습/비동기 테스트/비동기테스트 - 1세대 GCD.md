@@ -1,4 +1,4 @@
-[[비동기테스트|전체 개요로 돌아가기]]
+[전체 개요로 돌아가기](비동기테스트)
 
 ## 1세대: 콜백 & GCD 시대의 수동 제어 (Pre‑Swift 5.5)
 
@@ -128,6 +128,6 @@ func test_workItem_cancel_with_sleep() {
 1세대의 문제는 대부분 **실제 시간과 스케줄러에 대한 추측**에서 비롯된다.  
 이후 세대에서는 다음과 같은 방식으로 이러한 문제를 해결해 간다.
 
-- [[비동기테스트 - 2세대 Swift Concurrency|2세대: async/await와 협력적 취소]]에서 `Task.cancel()`/`Task.checkCancellation()`을 통한 표준화된 취소 메커니즘 도입.
-- [[비동기테스트 - 3세대 Deterministic|3세대: 스케줄링 제어와 Clock]]에서 `Task.yield`, `Clock`/`TestClock`을 통한 결정론적 시간/스케줄링 제어.
+- [2세대: async/await와 협력적 취소](비동기테스트 - 2세대 Swift Concurrency)에서 `Task.cancel()`/`Task.checkCancellation()`을 통한 표준화된 취소 메커니즘 도입.
+- [3세대: 스케줄링 제어와 Clock](비동기테스트 - 3세대 Deterministic)에서 `Task.yield`, `Clock`/`TestClock`을 통한 결정론적 시간/스케줄링 제어.
 
