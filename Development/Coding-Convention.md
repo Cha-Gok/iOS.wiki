@@ -60,5 +60,5 @@
 
 ## 참고
 
-- [그라운드-룰](그라운드-룰) — 브랜치·커밋 컨벤션
+- [[그라운드-룰]] — 브랜치·커밋 컨벤션
 - [Swift API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/)

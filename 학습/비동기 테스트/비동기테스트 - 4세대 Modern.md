@@ -1,4 +1,4 @@
-[전체 개요로 돌아가기](비동기테스트)
+[[비동기테스트]]
 
 ## 4세대: 무상태(Stateless) 대기와 최신 테스트 프레임워크 (현재 ~ Swift 6)
 
@@ -174,7 +174,7 @@ func execute_marks_observer_on_cancellation() async {
 
 ### 이전 세대와의 연결
 
-- [3세대: 스케줄링 제어와 결정론적 테스트](비동기테스트 - 3세대 Deterministic)에서 다룬 `Task.yield`, `Clock`, `withCheckedContinuation` 기법 위에,
+- [[비동기테스트 - 3세대 Deterministic]]에서 다룬 `Task.yield`, `Clock`, `withCheckedContinuation` 기법 위에,
   - `AsyncStream.never`를 얹어 CPU/시간을 쓰지 않는 정지를 만들고,
   - Swift Testing과 Strict Concurrency를 더해 **현대적인 취소 테스트 스택**을 완성한다.
 
