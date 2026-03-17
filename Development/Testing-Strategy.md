@@ -12,32 +12,62 @@
 
 ---
 
+## 테스트 구조 및 룰 (Testing Rules)
+
+### 1. 테스트 클래스 구성
+- **Extension 분리**: 성공 케이스(`Success Cases`)와 에러 케이스(`Error Cases`)를 `extension`으로 분리하고 `// MARK:` 주석을 사용합니다.
+
+### 2. GWT (Given-When-Then) 패턴
+모든 테스트 메서드는 주석을 통해 3단계로 명확히 구분합니다.
+- **Given**: 테스트에 필요한 환경 설정 (Mock 초기화, 예상 결과 설정)
+- **When**: 실제 테스트 대상 메서드 실행
+- **Then**: 결과 검증 (`XCTAssert...`) 및 Mock의 호출 검증 (`verify()`)
+
+### 3. Test Double 활용
+- **Stubs**: `Entity.stub(...)` 형식을 사용하여 테스트 데이터를 생성합니다. (주로 `Tests/Entities/Stubs`에 위치)
+- **Mocks**: 프로토콜 기반의 Mock을 사용하여 의존성 객체의 호출 여부와 인자를 검증합니다.
+    - `setXXXResult()`: 메서드 실행 결과(성공/실패) 미리 설정
+    - `expectXXX()`: 특정 메서드의 예상 호출 횟수 및 인자 설정
+    - `verify()`: 설정한 기대 사항이 모두 충족되었는지 검증
+
+### 4. 에러 검증 (Error Handling)
+- 실패 시나리오에서는 `do-catch` 문과 `XCTFail()`을 조합하여 **특정 에러**가 발생하는지 명확하게 검증합니다.
+- 비동기 에러 테스트 시 `async/await`를 준수합니다.
+
+---
+
+## 네이밍 컨벤션 (Naming Convention)
+
+### **BDD 스타일 적용**
+테스트 메서드는 **`test_[상태]_[행동]_[결과]`** 형식을 사용하여 테스트의 의도를 명확히 드러냅니다. 한글을 사용하여 비즈니스 시나리오를 구체적으로 기술하는 것을 권장합니다.
+
+- **[상태]**: 테스트가 시작되는 조건이나 환경 (Given)
+- **[행동]**: 실제 테스트하고자 하는 동작 (When)
+- **[결과]**: 기대하는 결과나 상태 변화 (Then)
+
+**예시:**
+```swift
+func test_로그인만료토큰_프로필조회_토큰갱신후재시도() { }
+func test_네트워크없음_녹음파일업로드_로컬에임시저장() { }
+func test_비밀번호불일치_회원가입시도_유효성에러반환() { }
+func test_중복된이름_폴더생성시도_duplicateName에러반환() { }
+```
+
+### **기타 명명 규칙**
+- **Mock 메서드**: `expect`, `set...Result`, `verify` 등 일관된 접두어 사용
+
+---
+
 ## 테스트 수준
 
 | 수준 | 대상 | 도구·방식 |
 |------|------|-----------|
-| **단위 테스트** | UseCase, 도메인 로직, 유틸 | XCTest, Test Double([[Test-Double]]) |
-| **통합 테스트** | Repository + 실제/가짜 데이터 소스 | XCTest, Mock API / Fake |
-| **UI 테스트** | 중요 플로우만 선택적 | XCUITest |
+| **단위 테스트** | UseCase, 도메인 로직, 유틸 | XCTest, Test Double |
+| **통합 테스트** | Repository + 실제 데이터 소스 | XCTest, CoreData/File 시스템 연동 |
+| **UI 테스트** | 중요 비즈니스 플로우 | XCUITest |
 
 ---
 
-## 작성 기준
-
-- **UseCase·도메인**: 성공/실패·경계값 시나리오 위주로 단위 테스트 작성
-- **Repository**: 프로토콜 대신 Fake 구현으로 검증 가능하면 충분
-- **ViewModel**: 입력·상태·부수효과(호출 횟수 등) 검증 시 Spy/Mock 활용
-
----
-
-## 네이밍
-
-- `test_동작_조건_기대결과` 또는 `test_메서드명_시나리오_예상값` 형식 권장
-- Given-When-Then 주석으로 가독성 유지
-
----
-
-## 참고
-
-- [[Test-Double]] — Dummy, Stub, Spy, Mock, Fake
-- [[그라운드-룰]] — `test/` 브랜치 prefix
+## 참고 문서
+- [[Test-Double]]
+- [[Development]] - 프로젝트 폴더 구조 및 개발 표준
