@@ -12,15 +12,18 @@
 | 변수·함수·매개변수 | camelCase | `recordList`, `fetchSummary()` |
 | 상수 | camelCase (전역은 예외적으로 PascalCase) | `maxRetryCount` |
 | enum case | camelCase | `.idle`, `.loading` |
+| 약어 (Acronyms) | **ID, URL, UUID, JSON** 등은 대문자 유지 | `userID`, `requestURL` (SwiftFormat 자동 적용) |
 | 파일명 | 타입명과 동일 | `VoiceRecord.swift` |
 
 ---
 
 ## 구조·포맷
 
-- **들여쓰기**: 스페이스 4칸
-- **줄 길이**: 120자 권장, 초과 시 줄바꿈
+- **들여쓰기**: 스페이스 4칸 (`indent: 4`)
+- **줄 길이**: **120자** 권장 (`max-width: 120`)
 - **빈 줄**: 타입/함수 사이 한 줄, 논리 블록 구분 시 한 줄
+- **제어어 위치**: `else`, `catch` 등은 닫는 중괄호와 같은 줄에 위치 (`else-position: same-line`)
+- **어트리뷰트**: 함수/타입/변수의 어트리뷰트는 본체 앞줄에 배치 (`prev-line`)
 
 ---
 
@@ -46,6 +49,7 @@
 
 ## 접근 제어
 
+- **순서**: `public, private, static, final` 순으로 배치합니다.
 - 기본은 `private` / `internal`으로 제한하고, 필요한 것만 `public`
 - 프로토콜·타입은 모듈 경계에 맞춰 노출
 
