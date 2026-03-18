@@ -33,12 +33,9 @@ Domain 모듈은 가장 핵심적인 비즈니스 규칙을 담고 있으며, �
 - **Policy.swift**: 도메인 전체에 적용되는 정책 및 상수 (예: 제목 최대 길이 등)
 
 #### **Tests/**
-실제 테스트 코드 및 테스트 지원 도구들이 위치합니다.
-- **Stubs/**: 테스트용 데이터 생성을 위한 Stub 모음
-- **Mocks/**: 비즈니스 로직 검증을 위한 Repository Mock 모음
-- **UseCases/**: 개별 유스케이스 유닛 테스트 (도메인별 하위 폴더링)
-- **Entities/**: 엔티티 관련 테스트
-- **Interfaces/**: 인터페이스 관련 테스트 (필요 시)
+- **Entities/Stubs/**: 핵심 도메인 모델에 대한 테스트 데이터(Stub) 모음
+- **Interfaces/Mocks/**: 의존성 객체(Repository 등) 검증을 위한 Mock 모음
+- **UseCases/**: 개별 유스케이스 단위 테스트
 
 ---
 
