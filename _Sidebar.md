@@ -26,6 +26,7 @@
 - [[Development]]
 - [[Coding-Convention]]
 - [[Testing-Strategy]]
+- [[Error-Handling]]
 
 ### 📝 템플릿
 - [[Decision-Log-Template]]
