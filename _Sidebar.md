@@ -27,6 +27,7 @@
 - [[Coding-Convention]]
 - [[Testing-Strategy]]
 - [[Error-Handling]]
+- [[AudioService-Recording-Flow]]
 
 ### 📝 템플릿
 - [[Decision-Log-Template]]
