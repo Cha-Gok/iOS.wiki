@@ -11,6 +11,7 @@
 - [[도메인-레이어-파라미터-설계:-URL-vs-Entity]]
 - [[도메인-에러-설계:-유스케이스별-vs-도메인(기능)별]]
 - [[Swift-6.0-Typed-Throws-Guideline]]
+- [[CoreData-loadPersistentStores-비동기-처리-전략]]
 
 ### 📚 학습
 - [[Test-Double]]
