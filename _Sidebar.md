@@ -12,6 +12,8 @@
 - [[도메인-에러-설계:-유스케이스별-vs-도메인(기능)별]]
 - [[Swift-6.0-Typed-Throws-Guideline]]
 - [[CoreData-loadPersistentStores-비동기-처리-전략]]
+- [[stateless-Infrastructure-서비스의-struct-전환]]
+- [[STT-Repository-동시-요청-큐잉-전환]]
 
 ### 📚 학습
 - [[Test-Double]]
