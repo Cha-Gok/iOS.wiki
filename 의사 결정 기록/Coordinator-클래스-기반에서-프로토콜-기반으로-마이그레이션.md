@@ -136,12 +136,13 @@ extension Coordinator {
 |---|---|---|
 | `MainViewModel` | `MainFlow` | `pushTrashView`, `pushMyFolderView`, `pushVoiceNoteView`, `presentRecordingView` |
 | `TrashViewModel` | `TrashFlow` | `pop`, `pushVoiceNoteView`, `pushMyFolderDetailView` |
-| `VoiceNoteViewModel` | `VoiceNoteFlow` | `pop`, `presentFolderList` |
+| `VoiceNoteViewModel` | `VoiceNoteFlow` | `pop`, `presentMoveFolderSheet` |
 | `FolderViewModel` | `FolderFlow` | `pop`, `pushMyFolderDetailView` |
-| `FolderDetailViewModel` | `FolderDetailFlow` | `pop`, `pushVoiceNoteView`, `presentFolderList` |
+| `FolderDetailViewModel` | `FolderDetailFlow` | `pop`, `pushVoiceNoteView`, `presentMoveFolderSheet` |
 | `MoveFolderListViewModel` | `MoveFolderListFlow` | `dismiss`, `pushNewFolder` |
 | `NewFolderViewModel` | `NewFolderFlow` | `cancel`, `folderCreated` |
 | `RecordingViewModel` | `RecordingFlow` | `cancelRecording`, `finishRecording` |
+| `OnBoardingViewModel` | `OnBoardingFlow` | `finishOnBoarding` |
 
 각 ViewModel은 자기가 실제 호출하는 메서드만 선언된 Flow에만 의존합니다.
 
@@ -204,8 +205,8 @@ protocol TrashFlow {
 
 ```swift
 // coordinator 타입이 (any VoiceNoteFlow)?일 때
-coordinator?.presentFolderList(with: .single(voiceNote))   // ❌ 타입 추론 실패
-coordinator?.presentFolderList(with: VoiceNoteSelection.single(voiceNote))   // ✅
+coordinator?.presentMoveFolderSheet(with: .single(voiceNote))   // ❌ 타입 추론 실패
+coordinator?.presentMoveFolderSheet(with: VoiceNoteSelection.single(voiceNote))   // ✅
 ```
 
 Existential 통한 호출 시 Swift가 `.single`의 소속 타입을 역추론하지 못하므로 명시.
@@ -237,21 +238,39 @@ func pushTrashView() {
 
 child는 `children` 배열에 retain되고, 자식 쪽에서 `finish()` 시 `removeFromParent()`로 스스로 해제.
 
+### 단일 Coordinator 통합 (후속 정리)
+
+초기에는 feature별로 Coordinator를 분리했으나 (`TrashCoordinator`, `FolderCoordinator`, `FolderDetailCoordinator`, `VoiceNoteCoordinator`), 실제로 각 구현이 다음과 같은 한 줄의 반복이었습니다.
+
+```swift
+func pushXxxView(...) {
+    let coordinator = XxxCoordinator(...)
+    addChild(coordinator)
+}
+```
+
+**다형성 이득이 0 인 분업**이었고 보일러플레이트(`navigationController`, `children`, `parent`, `start`, `finish`)만 반복되고 있었습니다. 이 앱의 네비게이션이 **push/pop 기반 선형 이동** 뿐이라는 점도 명확했습니다.
+
+**결정 기준**: "이 Coordinator에 **모달 lifecycle** 이 있는가?"
+
+- ✅ 모달 있음 → 별도 Coordinator 유지 (`RecordingCoordinator`, `MoveSheetCoordinator`)
+- ❌ push/pop만 → `MainCoordinator`가 Flow를 흡수
+
+결과적으로 `MainCoordinator`가 `MainFlow` + `TrashFlow` + `FolderFlow` + `FolderDetailFlow` + `VoiceNoteFlow` 를 모두 채택합니다. 공통 메서드(`pushVoiceNoteView`, `pushMyFolderDetailView`, `presentFolderList`, `pop`)는 **한 구현이 여러 Flow 요구사항을 동시 만족** 합니다.
+
 ### 최종 디렉토리 구조
 
 ```
 App/Sources/
-├── Navigation/
-│   ├── Coordinator.swift          # 베이스 프로토콜
-│   ├── AppCoordinator.swift
-│   ├── MainCoordinator.swift      # MainFlow 채택
-│   ├── TrashCoordinator.swift     # TrashFlow 채택
-│   ├── VoiceNoteCoordinator.swift # VoiceNoteFlow 채택
-│   ├── FolderCoordinator.swift    # FolderFlow 채택
-│   ├── FolderDetailCoordinator.swift
-│   ├── MoveSheetCoordinator.swift # MoveFolderListFlow + NewFolderFlow
-│   └── RecordingCoordinator.swift # RecordingFlow 채택
+└── Navigation/
+    ├── Coordinator.swift          # 베이스 프로토콜
+    ├── AppCoordinator.swift       # OnBoardingFlow
+    ├── MainCoordinator.swift      # MainFlow + TrashFlow + FolderFlow + FolderDetailFlow + VoiceNoteFlow
+    ├── MoveSheetCoordinator.swift # MoveFolderListFlow + NewFolderFlow (시트 lifecycle)
+    └── RecordingCoordinator.swift # RecordingFlow (모달 lifecycle)
 ```
+
+파일 수: feature별 분리 시 9개 → **통합 후 5개**, 총 라인 수 ~450줄 → **~160줄**.
 
 ### 삭제된 파일
 
@@ -280,6 +299,8 @@ App/Sources/
 3. **Existential에서 연관값 추론은 실패할 수 있다**: `(any SomeProtocol)?`로 받은 coordinator를 호출할 때 `.case` 문법이 실패하면 타입 명시가 필요.
 4. **점진적 마이그레이션의 실천**: feature coordinator 단위로 끊어가며 기존/신규 시스템을 공존시키면, 한 커밋이 깨지더라도 되돌리기 쉽고 리뷰도 작게 유지됨.
 5. **명명은 역할을 드러내야 한다**: `Receive`는 "행동"으로 읽히지만 실제는 "선택된 음성 노트 집합" 상태 타입. `VoiceNoteSelection`으로 바꾸는 것만으로 호출부 가독성이 크게 개선.
+6. **분리가 정당한가는 "책임"이 아니라 "다형성"으로 판단한다**: 처음에는 feature 단위로 Coordinator를 쪼개는 게 직관적으로 보이지만, 실제 구현이 반복 한 줄(`addChild(XxxCoordinator(...))`)이면 **다형성 이득이 0** 이다. 분리 기준을 "기능"이 아니라 **"lifecycle이 다른가"** 로 잡으면 과분리가 줄어든다.
+7. **ViewModel : Flow = 1:1 이어도 Flow 프로토콜은 필요**: Flow가 존재해야 하는 본질적 이유는 ISP가 아니라 **레이어 경계(Presentation ↛ App)** 와 **테스트용 Mock 주입**. 1:1이라는 구조는 ISP의 부수 효과일 뿐.
 
 ### 향후 과제
 
