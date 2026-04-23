@@ -14,6 +14,7 @@
 - [[CoreData-loadPersistentStores-비동기-처리-전략]]
 - [[stateless-Infrastructure-서비스의-struct-전환]]
 - [[STT-Repository-동시-요청-큐잉-전환]]
+- [[Coordinator-클래스-기반에서-프로토콜-기반으로-마이그레이션]]
 
 ### 📚 학습
 - [[Test-Double]]
